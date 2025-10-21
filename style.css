@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f1ec;
+    color: #3b2f2f;
+}
+
+/* ===== CABEÇALHO ===== */
+header {
+    background-color: #e9e2da;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icone {
+    width: 20px;
+    height: 20px;
+    background-color: #8b5e3c;
+    border-radius: 4px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #3b2f2f;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #8b5e3c;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* ===== BANNER ===== */
+.banner {
+    background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    height: 300px;
+    border-radius: 12px;
+    margin: 2rem;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.texto-banner {
+    position: relative;
+    padding-left: 2rem;
+    z-index: 2;
+}
+
+.texto-banner h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.texto-banner p {
+    font-size: 1rem;
+    max-width: 400px;
+}
+
+/* ===== PRODUTOS ===== */
+.produtos {
+    padding: 1rem 2rem 3rem;
+}
+
+.produtos h2 {
+    text-align: left;
+    color: #3b2f2f;
+    font-size: 1.6rem;
+    margin: 1rem 0 2rem;
+}
+
+/* === Grade fixa: 3 colunas no desktop, 2 no tablet, 1 no celular === */
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 0 2rem;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    padding: 1rem;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    height: 150px;
+    object-fit: cover;
+    margin-bottom: 0.8rem;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: #3b2f2f;
+}
+
+.preco {
+    font-weight: 600;
+    color: #8b5e3c;
+    margin: 0.4rem 0 0.8rem;
+}
+
+button {
+    background-color: #8b5e3c;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #a36d48;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+    background-color: #e9e2da;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #3b2f2f;
+}
+
+/* ===== RESPONSIVO ===== */
+
+/* Tablets (2 colunas) */
+@media (max-width: 992px) {
+    .grade-produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    .texto-banner {
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .texto-banner h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Celulares (1 coluna) */
+@media (max-width: 600px) {
+    .grade-produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        height: 240px;
+        margin: 1rem;
+    }
+}
